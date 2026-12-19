@@ -1,0 +1,19 @@
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: cp32
+      POSTGRES_USER: cp32
+      POSTGRES_PASSWORD: ${CP_DB_PASSWORD:?Set CP_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - cp32_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cp32 -d cp32"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  cp32_data:

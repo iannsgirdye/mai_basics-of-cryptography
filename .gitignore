@@ -3,3 +3,6 @@
 .vs/
 TestResults/
 lab1/demo-output/
+cp/CP.Server/data/
+cp/.env
+cp/*.pfx
