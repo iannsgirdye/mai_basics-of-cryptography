@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CP.Tests" />
+    <ProjectReference Include="../CP.Contracts/CP.Contracts.csproj" />
+    <ProjectReference Include="../CP.Cryptography/CP.Cryptography.csproj" />
+  </ItemGroup>
+</Project>
