@@ -8,4 +8,4 @@
 4. Diffie-Hellman
 
 ## Курсовой проект
-RC5 и Serpent
+[RC5 и Serpent](./cp)
