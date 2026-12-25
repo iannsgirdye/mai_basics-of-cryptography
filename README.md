@@ -5,7 +5,7 @@
 1. [DES](./lab1)
 2. RSA
 3. [AES](./lab3)
-4. Diffie-Hellman
+4. [Diffie-Hellman](./lab4)
 
 ## Курсовой проект
 RC5 и Serpent
