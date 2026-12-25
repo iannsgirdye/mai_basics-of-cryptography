@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Lab3.Cryptography/Lab3.Cryptography.csproj" />
+    <Compile Include="../../lab1/Lab1.Demo/SampleFiles.cs" Link="SampleFiles.cs" />
+  </ItemGroup>
+</Project>
