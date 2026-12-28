@@ -3,11 +3,10 @@
 .vs/
 TestResults/
 lab1/demo-output/
+lab3/demo-output/
 cp/CP.Server/data/
 cp/.env
 cp/*.pfx
-
-# Local course project launchers and defense samples
 /cp/Start-CP-Server.cmd
 /cp/Start-CP-Client.cmd
 /cp/Stop-CP-Client.cmd
