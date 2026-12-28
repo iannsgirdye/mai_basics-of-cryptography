@@ -6,3 +6,13 @@ lab1/demo-output/
 cp/CP.Server/data/
 cp/.env
 cp/*.pfx
+
+# Local course project launchers and defense samples
+/cp/Start-CP-Server.cmd
+/cp/Start-CP-Client.cmd
+/cp/Stop-CP-Client.cmd
+/cp/Stop-CP-Server.cmd
+/cp/CourseProject.ps1
+/cp/17-bytes.bin
+/cp/exactly-1-GiB.bin
+/cp/1-GiB-plus-1-byte.bin

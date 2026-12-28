@@ -2,9 +2,43 @@
 
 Консольное хранилище с шифрованием файлов на клиенте. RC5-32/12/16 и Serpent-1 реализованы на C#. Проект использует интерфейс блочного шифра, режим CBC, набивку PKCS7 и асинхронную обработку файлов из [ЛР № 1](../lab1).
 
-Пояснительная записка в форматах [PDF для печати](report/КП_Бабицкий_И_А_М8О-311БВ-24_ред3.pdf) и [DOCX для редактирования](report/КП_Бабицкий_И_А_М8О-311БВ-24_ред3.docx). [Сокращения и обозначения](report/Сокращения.md).
+Пояснительная записка в форматах [PDF для печати](report/report.pdf) и [DOCX для редактирования](report/report.docx).
 
 ## Запуск
+
+### Быстрый запуск
+
+Выполняйте команды из корня репозитория в PowerShell.
+
+**Запустить сервер и PostgreSQL в фоне.**
+
+```powershell
+.\cp\Start-CP-Server.cmd
+```
+
+**Открыть меню клиента в текущем терминале.**
+
+```powershell
+.\cp\Start-CP-Client.cmd
+```
+
+**Остановить клиент из второго терминала.** Сервер и база продолжают работать. Для штатного выхода из одного клиента выберите `0` в его меню.
+
+```powershell
+.\cp\Stop-CP-Client.cmd
+```
+
+**Остановить сервер и PostgreSQL.** Сначала завершите передачи. Аккаунты и файлы сохранятся.
+
+```powershell
+.\cp\Stop-CP-Server.cmd
+```
+
+При повторном запуске сервер использует ту же базу `cp32` и то же файловое хранилище. PostgreSQL хранит данные в `cp/CP.Server/data/.runtime/postgres`, а контейнеры лежат в пользовательских каталогах внутри `cp/CP.Server/data`.
+
+Быстрый запуск использует уже настроенную базу, `cp/.env` и доверенный сертификат `localhost`. Если сборки Release нет, сценарий собирает проект.
+
+### Ручной запуск
 
 Понадобятся .NET SDK 10 с поддержкой net10.0 и PostgreSQL. Команды для PowerShell выполняются из корня репозитория. У локального сервера по умолчанию адрес `https://localhost:7232`. Для него нужен доверенный сертификат разработки.
 
@@ -13,7 +47,30 @@ dotnet build Cryptography.sln -c Release -m:1
 dotnet dev-certs https --trust
 ```
 
-### 1. Подготовка PostgreSQL
+#### 1. Подготовка PostgreSQL
+
+**Уже настроенная локальная база на Windows.** Если есть файл `cp/CP.Server/data/.runtime/postgres/PG_VERSION`, используйте существующую базу `cp32` на порту 55432. После перезагрузки запустите PostgreSQL и задайте параметры подключения в терминале сервера. Если база уже работает, блок запуска её повторно не поднимет.
+
+```powershell
+$pgCtl = 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe'
+$runtime = 'cp/CP.Server/data/.runtime'
+& $pgCtl status -D "$runtime/postgres"
+if ($LASTEXITCODE -eq 3) {
+    & $pgCtl start -D "$runtime/postgres" -l "$runtime/postgres.log" -o '-p 55432 -h 127.0.0.1' -w
+    if ($LASTEXITCODE -ne 0) { throw 'Не удалось запустить PostgreSQL проекта' }
+} elseif ($LASTEXITCODE -ne 0) {
+    throw 'Не удалось проверить состояние PostgreSQL проекта'
+}
+
+$passwordLine = Get-Content -LiteralPath 'cp/.env' |
+    Where-Object { $_ -like 'CP_DB_PASSWORD=*' } |
+    Select-Object -First 1
+if (!$passwordLine) { throw 'В cp/.env отсутствует CP_DB_PASSWORD' }
+$env:PGPASSWORD = $passwordLine.Substring('CP_DB_PASSWORD='.Length)
+$env:ConnectionStrings__Storage = 'Host=127.0.0.1;Port=55432;Database=cp32;Username=cp32'
+```
+
+Перейдите к шагу «Запуск сервера и клиента». Варианты А и Б ниже нужны для отдельной установки базы. Локальный каталог `.runtime` и файл `cp/.env` исключены из Git.
 
 **Вариант A. Локальная PostgreSQL.** В psql под администратором один раз создайте отдельного пользователя и базу. Команда `\password` предложит задать пароль.
 
@@ -39,7 +96,7 @@ $env:ConnectionStrings__Storage = 'Host=127.0.0.1;Port=55432;Database=cp32;Usern
 $env:PGPASSWORD = $env:CP_DB_PASSWORD
 ```
 
-### 2. Сервер и клиент
+#### 2. Запуск сервера и клиента
 
 В том же терминале запустите сервер. Таблицы `cp_users` и `cp_sessions` создаются при запуске. По умолчанию данные находятся в `cp/CP.Server/data` при запуске через dotnet run.
 
